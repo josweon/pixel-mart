@@ -281,6 +281,24 @@ function spawnCheckoutTreasureSparks() {
     });
 }
 
+// Full-screen CRT flicker transition when returning home via PIXELMART logo
+function triggerHomeFlicker(onMidpoint) {
+    const existing = document.querySelector('.pm-screen-flicker');
+    if (existing) existing.remove();
+
+    const overlay = document.createElement('div');
+    overlay.className = 'pm-screen-flicker';
+    document.body.appendChild(overlay);
+
+    setTimeout(() => {
+        if (typeof onMidpoint === 'function') onMidpoint();
+    }, 115);
+
+    setTimeout(() => {
+        if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+    }, 360);
+}
+
 // Matrix falling-code transition when toggling Admin Evil Dark Mode
 function applyAdminThemeState(isAdmin) {
     document.body.classList.toggle('pm-admin-theme', Boolean(isAdmin));

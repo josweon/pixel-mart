@@ -92,13 +92,21 @@ function goHomeFromLogo() {
         playMarioHomeSfx();
     }
 
-    const onHome = Boolean(document.getElementById('catalog-shelf'));
-    if (onHome) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+    const doReturnHome = () => {
+        const onHome = Boolean(document.getElementById('catalog-shelf'));
+        if (onHome) {
+            window.scrollTo({ top: 0, behavior: 'auto' });
+        } else {
+            loadHome(() => {
+                window.scrollTo({ top: 0, behavior: 'auto' });
+            });
+        }
+    };
+
+    if (typeof triggerHomeFlicker === 'function') {
+        triggerHomeFlicker(doReturnHome);
     } else {
-        loadHome(() => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
+        doReturnHome();
     }
 }
 
