@@ -1,4 +1,5 @@
 function showLoginForm(initialTab = 'login') {
+    if (typeof playDuckToySfx === 'function') playDuckToySfx();
     templateBuilder.build('login-form', {}, 'login', () => {
         switchAuthTab(initialTab);
     });

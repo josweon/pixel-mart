@@ -8,7 +8,8 @@ const SFX_CONFIG = {
     poof: { src: './audio/shadow-clone-poof.mp3', volume: 0.2 },
     chest: { src: './audio/chest-open.mp3', volume: 0.5 },
     sfPerfect: { src: './audio/sf-perfect.mp3', volume: 0.5 },
-    mkLaugh: { src: './audio/mk-evil-laugh.mp3', volume: 0.3 }
+    mkLaugh: { src: './audio/mk-evil-laugh.mp3', volume: 0.3 },
+    duckToy: { src: './audio/duck-toy-sound.mp3', volume: 0.4 }
 };
 
 const sfxTemplates = {};
@@ -41,6 +42,7 @@ const playShadowClonePoofSfx = () => playSfx('poof');
 const playChestOpenSfx = () => playSfx('chest');
 const playSfPerfectSfx = () => playSfx('sfPerfect');
 const playMkEvilLaughSfx = () => playSfx('mkLaugh');
+const playDuckToySfx = () => playSfx('duckToy');
 
 // Shared particle spawner (sparks, smoke puffs, leaves, treasure bursts)
 function spawnParticles({
