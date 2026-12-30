@@ -277,6 +277,9 @@ class BgmPlayer {
         const widget = document.getElementById('pm-bgm-eye-widget');
         if (!widget) return;
 
+        const btn = document.getElementById('bgm-toggle-btn');
+        if (btn) btn.setAttribute('aria-pressed', String(this.isPlaying));
+
         const label = widget.querySelector('.pm-bgm-label');
         if (this.isPlaying) {
             widget.classList.add('is-playing');

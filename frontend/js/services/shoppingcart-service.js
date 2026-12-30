@@ -29,6 +29,7 @@ class ShoppingCartService {
         minusBtn.type = 'button';
         minusBtn.className = 'pm-qty-btn pm-qty-minus';
         minusBtn.innerText = '-';
+        minusBtn.setAttribute('aria-label', 'Decrease quantity');
         minusBtn.disabled = Number(initialQty) <= 1;
         minusBtn.addEventListener('click', () => {
             this.updateQuantity(productId, Number(qtyVal.innerText || 1) - 1);
@@ -38,6 +39,7 @@ class ShoppingCartService {
         plusBtn.type = 'button';
         plusBtn.className = 'pm-qty-btn pm-qty-plus';
         plusBtn.innerText = '+';
+        plusBtn.setAttribute('aria-label', 'Increase quantity');
         plusBtn.addEventListener('click', () => {
             this.updateQuantity(productId, Number(qtyVal.innerText || 1) + 1);
         });
@@ -433,8 +435,7 @@ class ShoppingCartService {
         `;
 
         const linePrice = document.createElement('div');
-        linePrice.style.minWidth = '92px';
-        linePrice.style.textAlign = 'right';
+        linePrice.className = 'pm-cart-line-price';
         linePrice.innerHTML = `<span class="pm-price-sticker pm-line-total">${PMUtils.formatMoney(this.getLineTotal(item))}</span>`;
 
         row.appendChild(img);

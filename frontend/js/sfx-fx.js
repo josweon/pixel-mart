@@ -342,10 +342,15 @@ function triggerMatrixTransition(enableAdminTheme) {
         let lastPt = null;
         let hasScratched = false;
 
+        let lastW = 0;
+        let lastH = 0;
+
         function paintCobaltFoil() {
             const rect = hero.getBoundingClientRect();
             const w = Math.max(1, Math.round(rect.width));
             const h = Math.max(1, Math.round(rect.height));
+            lastW = w;
+            lastH = h;
             canvas.width = w;
             canvas.height = h;
 
@@ -404,6 +409,10 @@ function triggerMatrixTransition(enableAdminTheme) {
 
         hero.addEventListener('mouseleave', () => { lastPt = null; });
         hero.addEventListener('touchmove', (e) => {
+            if (e.target && e.target.closest && e.target.closest('button')) {
+                lastPt = null;
+                return;
+            }
             if (e.touches && e.touches[0]) scratchAt(e.touches[0].clientX, e.touches[0].clientY);
         }, { passive: true });
         hero.addEventListener('touchend', () => { lastPt = null; });
@@ -416,7 +425,13 @@ function triggerMatrixTransition(enableAdminTheme) {
         paintCobaltFoil();
         hero._repaintScratchFoil = paintCobaltFoil;
         window.addEventListener('resize', () => {
-            if (document.body.contains(hero)) paintCobaltFoil();
+            if (!document.body.contains(hero)) return;
+            const rect = hero.getBoundingClientRect();
+            const w = Math.max(1, Math.round(rect.width));
+            const h = Math.max(1, Math.round(rect.height));
+            if (w !== lastW || h !== lastH) {
+                paintCobaltFoil();
+            }
         });
     }
 

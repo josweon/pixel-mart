@@ -105,7 +105,7 @@ class AdminService {
                     <h4>#${cat.categoryId} · ${PMUtils.escapeHtml(cat.name)}</h4>
                     <p>${PMUtils.escapeHtml(cat.description || '')}</p>
                 </div>
-                <div style="display:flex; gap:8px;">
+                <div class="pm-admin-row-actions">
                     <button type="button" class="pm-btn pm-btn-yellow pm-btn-sm" onclick="adminService.startEditCategory(${cat.categoryId})">EDIT</button>
                     <button type="button" class="pm-btn pm-btn-danger pm-btn-sm" onclick="adminService.deleteCategory(${cat.categoryId})">DELETE</button>
                 </div>
@@ -223,7 +223,7 @@ class AdminService {
                     <h4>#${p.productId} · ${PMUtils.escapeHtml(p.name)}</h4>
                     <p>${PMUtils.escapeHtml(p.subCategory || 'General')} · <strong>${PMUtils.formatMoney(p.price)}</strong> · Stock: <strong>${p.stock}</strong> ${p.featured ? '· ★ Featured' : ''}</p>
                 </div>
-                <div style="display:flex; gap:8px;">
+                <div class="pm-admin-row-actions">
                     <button type="button" class="pm-btn pm-btn-yellow pm-btn-sm" onclick="adminService.startEditProduct(${p.productId})">EDIT</button>
                     <button type="button" class="pm-btn pm-btn-danger pm-btn-sm" onclick="adminService.deleteProduct(${p.productId})">DELETE</button>
                 </div>

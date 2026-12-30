@@ -88,12 +88,12 @@
             <div class="pm-price-range-inputs">
                 <div class="pm-price-box">
                     <span class="pm-price-prefix">$</span>
-                    <input type="number" class="pm-price-input" id="min-price" min="0" step="1" placeholder="Min" oninput="setMinPrice(this)">
+                    <input type="number" class="pm-price-input" id="min-price" min="0" step="1" inputmode="decimal" placeholder="Min" aria-label="Minimum price" oninput="setMinPrice(this)">
                 </div>
                 <span class="pm-price-sep">–</span>
                 <div class="pm-price-box">
                     <span class="pm-price-prefix">$</span>
-                    <input type="number" class="pm-price-input" id="max-price" min="0" step="1" placeholder="Max" oninput="setMaxPrice(this)">
+                    <input type="number" class="pm-price-input" id="max-price" min="0" step="1" inputmode="decimal" placeholder="Max" aria-label="Maximum price" oninput="setMaxPrice(this)">
                 </div>
             </div>
         </div>

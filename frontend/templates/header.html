@@ -1,55 +1,73 @@
-<a class="pm-brand" href="#" onclick="goHomeFromLogo(); return false;">
-    <div class="pm-brand-badge">
-        <svg width="20" height="20" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-            <rect x="2" y="1" width="2" height="2" fill="#FFD600" />
-            <rect x="6" y="1" width="2" height="2" fill="#FFD600" />
-            <rect x="1" y="3" width="8" height="3" fill="#FFD600" />
-            <rect x="2" y="6" width="6" height="2" fill="#FFD600" />
-            <rect x="4" y="8" width="2" height="1" fill="#FFD600" />
-        </svg>
-    </div>
-    <span class="pm-wordmark">PIXEL<span>MART</span></span>
-</a>
-
-<nav class="pm-nav" aria-label="Main navigation">
-    <a class="pm-nav-link" data-nav="all" href="#" onclick="this.blur(); navigateCategory(0); return false;">Shop All</a>
-    <a class="pm-nav-link" data-nav="cat-1" href="#" onclick="this.blur(); navigateCategory(1); return false;">Console</a>
-    <a class="pm-nav-link" data-nav="cat-2" href="#" onclick="this.blur(); navigateCategory(2); return false;">PC Games</a>
-    <a class="pm-nav-link" data-nav="cat-3" href="#" onclick="this.blur(); navigateCategory(3); return false;">Accessories</a>
-</nav>
-
-<div class="pm-header-actions">
-    {{#loggedin}}
-    <div class="pm-account-menu" id="pm-account-menu">
-        <button type="button" class="pm-btn pm-btn-white pm-account-trigger" onclick="toggleAccountMenu(event)" aria-haspopup="true" aria-expanded="false">
-            <span class="pm-account-dot" aria-hidden="true"></span>
-            <span>{{username}}</span>
-            <span class="pm-account-caret" aria-hidden="true">▾</span>
-        </button>
-        <div class="pm-account-dropdown hidden" id="pm-account-dropdown" role="menu">
-            <button type="button" class="pm-account-item pm-admin-only-{{isAdmin}}" style="color: var(--pm-red);" onclick="closeAccountMenu(); showAdmin();">
-                ★ Admin Console
-            </button>
-            <button type="button" class="pm-account-item" onclick="closeAccountMenu(); showOrders();">
-                Orders
-            </button>
-            <button type="button" class="pm-account-item" onclick="closeAccountMenu(); editProfile();">
-                Profile
-            </button>
-            <div class="pm-account-divider"></div>
-            <button type="button" class="pm-account-item pm-account-logout" onclick="closeAccountMenu(); userService.logout();">
-                Logout
-            </button>
+<div class="pm-header-bar">
+    <a class="pm-brand" href="#" onclick="goHomeFromLogo(); return false;">
+        <div class="pm-brand-badge">
+            <svg width="20" height="20" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                <rect x="2" y="1" width="2" height="2" fill="#FFD600" />
+                <rect x="6" y="1" width="2" height="2" fill="#FFD600" />
+                <rect x="1" y="3" width="8" height="3" fill="#FFD600" />
+                <rect x="2" y="6" width="6" height="2" fill="#FFD600" />
+                <rect x="4" y="8" width="2" height="1" fill="#FFD600" />
+            </svg>
         </div>
-    </div>
-    <button type="button" class="pm-btn pm-btn-yellow" onclick="showCart()">
-        CART (<span id="cart-items">0</span>)
-    </button>
-    {{/loggedin}}
+        <span class="pm-wordmark">PIXEL<span>MART</span></span>
+    </a>
 
-    {{#loggedout}}
-    <button type="button" class="pm-btn pm-btn-cobalt" onclick="showLoginForm('login')">
-        LOGIN / JOIN
-    </button>
-    {{/loggedout}}
+    <nav class="pm-nav" aria-label="Main navigation">
+        <a class="pm-nav-link" data-nav="all" href="#" onclick="this.blur(); navigateCategory(0); return false;">Shop All</a>
+        <a class="pm-nav-link" data-nav="cat-1" href="#" onclick="this.blur(); navigateCategory(1); return false;">Console</a>
+        <a class="pm-nav-link" data-nav="cat-2" href="#" onclick="this.blur(); navigateCategory(2); return false;">PC Games</a>
+        <a class="pm-nav-link" data-nav="cat-3" href="#" onclick="this.blur(); navigateCategory(3); return false;">Accessories</a>
+    </nav>
+
+    <div class="pm-header-actions">
+        {{#loggedin}}
+        <div class="pm-account-menu" id="pm-account-menu">
+            <button type="button" class="pm-btn pm-btn-white pm-account-trigger" onclick="toggleAccountMenu(event)" aria-haspopup="true" aria-expanded="false">
+                <span class="pm-account-dot" aria-hidden="true"></span>
+                <span class="pm-account-username">{{username}}</span>
+                <span class="pm-account-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="pm-account-dropdown hidden" id="pm-account-dropdown" role="menu">
+                <button type="button" class="pm-account-item pm-admin-only-{{isAdmin}}" style="color: var(--pm-red);" onclick="closeAccountMenu(); showAdmin();">
+                    ★ Admin Console
+                </button>
+                <button type="button" class="pm-account-item" onclick="closeAccountMenu(); showOrders();">
+                    Orders
+                </button>
+                <button type="button" class="pm-account-item" onclick="closeAccountMenu(); editProfile();">
+                    Profile
+                </button>
+                <div class="pm-account-divider"></div>
+                <button type="button" class="pm-account-item pm-account-logout" onclick="closeAccountMenu(); userService.logout();">
+                    Logout
+                </button>
+            </div>
+        </div>
+        <button type="button" class="pm-btn pm-btn-yellow pm-cart-btn" onclick="showCart()" aria-label="Open shopping cart">
+            <span class="pm-cart-label">CART</span> (<span id="cart-items">0</span>)
+        </button>
+        {{/loggedin}}
+
+        {{#loggedout}}
+        <button type="button" class="pm-btn pm-btn-cobalt pm-login-btn" onclick="showLoginForm('login')">
+            <span class="pm-login-full">LOGIN / JOIN</span>
+            <span class="pm-login-short" aria-hidden="true">LOGIN</span>
+        </button>
+        {{/loggedout}}
+
+        <button type="button" id="pm-mobile-menu-btn" class="pm-btn pm-btn-white pm-mobile-menu-btn" onclick="toggleMobileMenu(event)" aria-expanded="false" aria-controls="pm-mobile-nav" aria-label="Toggle navigation menu">
+            <span class="pm-hamburger" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+        </button>
+    </div>
 </div>
+
+<nav id="pm-mobile-nav" class="pm-mobile-nav hidden" aria-label="Mobile navigation">
+    <a class="pm-mobile-nav-link" data-nav="all" href="#" onclick="closeMobileMenu(); navigateCategory(0); return false;">Shop All</a>
+    <a class="pm-mobile-nav-link" data-nav="cat-1" href="#" onclick="closeMobileMenu(); navigateCategory(1); return false;">Console</a>
+    <a class="pm-mobile-nav-link" data-nav="cat-2" href="#" onclick="closeMobileMenu(); navigateCategory(2); return false;">PC Games</a>
+    <a class="pm-mobile-nav-link" data-nav="cat-3" href="#" onclick="closeMobileMenu(); navigateCategory(3); return false;">Accessories</a>
+</nav>

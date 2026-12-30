@@ -5,47 +5,49 @@
             <button type="button" class="pm-modal-close" onclick="hideModalForm()" aria-label="Close">×</button>
         </div>
 
-        <form class="pm-modal-body" style="gap:12px; padding:18px 22px;" onsubmit="saveProfile(); return false;">
-            <p style="margin:0; font-size:13px; color: var(--pm-muted);">Manage your contact and shipping address used at checkout.</p>
+        <form class="pm-modal-form" onsubmit="saveProfile(); return false;">
+            <div class="pm-modal-body pm-modal-body-compact">
+                <p style="margin:0; font-size:13px; color: var(--pm-muted);">Manage your contact and shipping address used at checkout.</p>
 
-            <div class="pm-form-grid" style="gap:12px; margin-bottom:0;">
-                <div class="pm-field">
-                    <label for="firstName">FIRST NAME</label>
-                    <input type="text" class="pm-input" id="firstName" value="{{firstName}}" placeholder="First name">
-                </div>
-                <div class="pm-field">
-                    <label for="lastName">LAST NAME</label>
-                    <input type="text" class="pm-input" id="lastName" value="{{lastName}}" placeholder="Last name">
-                </div>
-                <div class="pm-field">
-                    <label for="phone">PHONE</label>
-                    <input type="text" class="pm-input" id="phone" value="{{phone}}" placeholder="555-555-5555">
-                </div>
-                <div class="pm-field">
-                    <label for="email">EMAIL</label>
-                    <input type="email" class="pm-input" id="email" value="{{email}}" placeholder="player@pixelmart.com">
-                </div>
-                <div class="pm-field full">
-                    <label for="address">STREET ADDRESS</label>
-                    <input type="text" class="pm-input" id="address" value="{{address}}" placeholder="123 Retro Lane">
-                </div>
-                <div class="pm-field full" style="display:grid; grid-template-columns:minmax(0, 1.5fr) minmax(0, 0.7fr) minmax(0, 1fr); gap:12px;">
+                <div class="pm-form-grid pm-form-grid-compact">
                     <div class="pm-field">
-                        <label for="city">CITY</label>
-                        <input type="text" class="pm-input" id="city" value="{{city}}" placeholder="Dallas">
+                        <label for="firstName">FIRST NAME</label>
+                        <input type="text" class="pm-input" id="firstName" value="{{firstName}}" placeholder="First name" autocomplete="given-name">
                     </div>
                     <div class="pm-field">
-                        <label for="state">STATE</label>
-                        <input type="text" class="pm-input" id="state" value="{{state}}" placeholder="TX">
+                        <label for="lastName">LAST NAME</label>
+                        <input type="text" class="pm-input" id="lastName" value="{{lastName}}" placeholder="Last name" autocomplete="family-name">
                     </div>
                     <div class="pm-field">
-                        <label for="zip">ZIP CODE</label>
-                        <input type="text" class="pm-input" id="zip" value="{{zip}}" placeholder="75051">
+                        <label for="phone">PHONE</label>
+                        <input type="tel" class="pm-input" id="phone" value="{{phone}}" placeholder="555-555-5555" autocomplete="tel">
+                    </div>
+                    <div class="pm-field">
+                        <label for="email">EMAIL</label>
+                        <input type="email" class="pm-input" id="email" value="{{email}}" placeholder="player@pixelmart.com" autocomplete="email">
+                    </div>
+                    <div class="pm-field full">
+                        <label for="address">STREET ADDRESS</label>
+                        <input type="text" class="pm-input" id="address" value="{{address}}" placeholder="123 Retro Lane" autocomplete="street-address">
+                    </div>
+                    <div class="pm-field full pm-address-row">
+                        <div class="pm-field pm-address-city">
+                            <label for="city">CITY</label>
+                            <input type="text" class="pm-input" id="city" value="{{city}}" placeholder="Dallas" autocomplete="address-level2">
+                        </div>
+                        <div class="pm-field">
+                            <label for="state">STATE</label>
+                            <input type="text" class="pm-input" id="state" value="{{state}}" placeholder="TX" autocomplete="address-level1">
+                        </div>
+                        <div class="pm-field">
+                            <label for="zip">ZIP CODE</label>
+                            <input type="text" class="pm-input" id="zip" value="{{zip}}" placeholder="75051" inputmode="numeric" autocomplete="postal-code">
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <div class="pm-modal-footer" style="margin: 8px -22px -18px -22px; justify-content: flex-end;">
+            <div class="pm-modal-footer">
                 <button type="button" class="pm-btn pm-btn-white pm-btn-sm" onclick="hideModalForm()">CLOSE</button>
                 <button type="submit" class="pm-btn pm-btn-cobalt">SAVE PROFILE</button>
             </div>
