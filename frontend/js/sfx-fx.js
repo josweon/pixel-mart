@@ -13,16 +13,78 @@ const SFX_CONFIG = {
 };
 
 const sfxTemplates = {};
+const sfxBuffers = {};
+const sfxStartOffsets = {};
+let sfxAudioCtx = null;
+
+function getSfxAudioContext() {
+    if (!sfxAudioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) sfxAudioCtx = new Ctx();
+    }
+    return sfxAudioCtx;
+}
+
+function findAudioStartOffset(buffer, threshold = 0.006) {
+    const channelData = buffer.getChannelData(0);
+    for (let i = 0; i < channelData.length; i++) {
+        if (Math.abs(channelData[i]) >= threshold) {
+            return Math.max(0, (i / buffer.sampleRate) - 0.004);
+        }
+    }
+    return 0;
+}
+
 Object.entries(SFX_CONFIG).forEach(([key, cfg]) => {
     const audio = new Audio(cfg.src);
     audio.preload = 'auto';
     sfxTemplates[key] = audio;
+
+    if (window.location.protocol !== 'file:' && typeof fetch === 'function') {
+        fetch(cfg.src)
+            .then(res => (res.ok ? res.arrayBuffer() : null))
+            .then(arr => {
+                const ctx = getSfxAudioContext();
+                return (arr && ctx) ? ctx.decodeAudioData(arr) : null;
+            })
+            .then(buffer => {
+                if (!buffer) return;
+                sfxBuffers[key] = buffer;
+                sfxStartOffsets[key] = findAudioStartOffset(buffer);
+            })
+            .catch(() => {});
+    }
 });
 
+document.addEventListener('pointerdown', () => {
+    const ctx = getSfxAudioContext();
+    if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+}, { once: true });
+
 function playSfx(key) {
-    const template = sfxTemplates[key];
     const cfg = SFX_CONFIG[key];
-    if (!template || !cfg) return;
+    if (!cfg) return;
+
+    const ctx = getSfxAudioContext();
+    const buffer = sfxBuffers[key];
+    if (ctx && buffer) {
+        try {
+            if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+            const source = ctx.createBufferSource();
+            const gain = ctx.createGain();
+            source.buffer = buffer;
+            gain.gain.value = cfg.volume;
+            source.connect(gain);
+            gain.connect(ctx.destination);
+            source.start(0, sfxStartOffsets[key] || 0);
+            return;
+        } catch (e) {
+            // Fall through to HTML5 Audio fallback
+        }
+    }
+
+    const template = sfxTemplates[key];
+    if (!template) return;
     try {
         const instance = template.cloneNode();
         instance.volume = cfg.volume;
