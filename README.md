@@ -3,7 +3,7 @@
 90s Toy Aisle Video Game Store — full-stack e-commerce storefront (vanilla HTML/CSS/JS frontend + Spring Boot 4 / Java 17 + MySQL backend).
 
 - **Live Storefront (GitHub Pages):** https://josweon.github.io/pixel-mart/
-- **API Host (Render Free Tier):** `https://pixel-mart-api.onrender.com`
+- **API Host (Render Free Tier):** `https://pixel-mart-api-i2u7.onrender.com`
 
 ---
 

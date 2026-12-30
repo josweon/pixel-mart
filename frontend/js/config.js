@@ -7,5 +7,5 @@ const config = {
     // Uses local Spring Boot when running locally; uses Render HTTPS API on GitHub Pages
     baseUrl: isLocalHost
         ? 'http://localhost:8080'
-        : 'https://pixel-mart-api.onrender.com'
+        : 'https://pixel-mart-api-i2u7.onrender.com'
 };
