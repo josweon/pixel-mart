@@ -13,10 +13,11 @@ class AdminService {
             return;
         }
         if (tab) this.activeTab = tab;
-        this.loadDataAndRender();
+        PMUtils.scrollToTop(true);
+        this.loadDataAndRender(true);
     }
 
-    loadDataAndRender() {
+    loadDataAndRender(scrollTop = false) {
         Promise.all([
             axios.get(`${config.baseUrl}/categories`),
             axios.get(`${config.baseUrl}/products`)
@@ -25,6 +26,7 @@ class AdminService {
                 this.categories = Array.isArray(catRes.data) ? catRes.data : [];
                 this.products = Array.isArray(prodRes.data) ? prodRes.data : [];
                 this.render();
+                if (scrollTop) PMUtils.scrollToTop(true);
             })
             .catch(() => PMUtils.toast('Failed to load admin catalog data.', true));
     }
