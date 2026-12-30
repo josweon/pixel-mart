@@ -1,0 +1,24 @@
+<div id="image-detail-form" class="pm-modal-backdrop" onclick="if(event.target === this) hideModalForm()">
+    <div class="pm-modal-box wide" role="dialog" aria-modal="true" aria-labelledby="image-header">
+        <div class="pm-modal-header">
+            <h5 id="image-header">{{name}}</h5>
+            <button type="button" class="pm-modal-close" onclick="hideModalForm()" aria-label="Close">×</button>
+        </div>
+        <div class="pm-modal-body">
+            <div class="pm-quickview-grid">
+                <img class="pm-quickview-img" src="{{imageUrl}}" alt="{{name}}" onerror="this.onerror=null; this.src='./images/products/no-image.svg'">
+                <div style="display:flex; flex-direction:column; gap:12px;">
+                    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                        <span class="pm-badge pm-badge-surface">{{subCategory}}</span>
+                        <span class="pm-badge pm-badge-green">{{stockText}}</span>
+                    </div>
+                    <p style="margin:0; font-size:15px; line-height:1.55; color: var(--pm-muted);">{{description}}</p>
+                    <div style="margin-top:8px; display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+                        <span class="pm-price-sticker" style="font-size:22px;">{{displayPrice}}</span>
+                        <button type="button" class="pm-btn pm-btn-cobalt" onclick="quickAddFromModal({{productId}})">+ ADD TO CART</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

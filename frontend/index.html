@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIXELMART — 90s Video Game Store</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231A4BFF'/%3E%3Crect x='4' y='3' width='3' height='3' fill='%23FFD600'/%3E%3Crect x='9' y='3' width='3' height='3' fill='%23FFD600'/%3E%3Crect x='3' y='5' width='10' height='4' fill='%23FFD600'/%3E%3Crect x='5' y='9' width='6' height='3' fill='%23FFD600'/%3E%3Crect x='7' y='12' width='2' height='2' fill='%23FFD600'/%3E%3C/svg%3E">
+
+    <!-- Google Fonts: Pixelify Sans + Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/lib/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/main.css">
+
+    <!-- JS Libraries -->
+    <script src="js/lib/axios.min.js"></script>
+    <script src="js/lib/mustache.js"></script>
+    <script src="js/lib/bootstrap.min.js"></script>
+    <script src="js/lib/jquery.min.js"></script>
+
+    <!-- App Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/template-builder.js"></script>
+    <script src="js/bgm-player.js"></script>
+    <script src="js/sfx-fx.js"></script>
+    <script src="js/services/products-service.js"></script>
+    <script src="js/services/categories-service.js"></script>
+    <script src="js/services/user-service.js"></script>
+    <script src="js/services/profile-service.js"></script>
+    <script src="js/services/shoppingcart-service.js"></script>
+    <script src="js/services/orders-service.js"></script>
+    <script src="js/services/admin-service.js"></script>
+    <script src="js/filter.js"></script>
+    <script src="js/application.js"></script>
+</head>
+<body>
+
+    <div class="pm-promo-strip">
+        <span>★ NEW ARRIVALS IN STOCK · CONSOLE, PC &amp; PRO GEAR · INSTANT CHECKOUT ★</span>
+    </div>
+
+    <header id="header-user" class="pm-header"></header>
+
+    <section id="errors" class="pm-toast-stack" aria-live="polite"></section>
+
+    <section id="login"></section>
+
+    <section id="cart-drawer-host"></section>
+
+    <main id="main" class="pm-main"></main>
+
+    <footer class="pm-footer">
+        <div class="pm-footer-inner">
+            <div class="pm-footer-brand">
+                <span class="pm-wordmark-sm">PIXEL<span>MART</span></span>
+                <p>90s Toy Aisle Video Game Store · Console Classics, PC Epics &amp; Pro Gear.</p>
+            </div>
+            <div class="pm-footer-meta">
+                <span>EST. 1994</span>
+                <span>•</span>
+                <span>CAPSTONE 3</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating 8-Bit Pixel Eye Music Controller (bottom-left) -->
+    <div id="pm-bgm-eye-widget" class="pm-bgm-eye-widget" aria-label="Background music controller">
+        <button type="button" id="bgm-toggle-btn" class="pm-eye-btn" onclick="toggleBgm()" title="Click to toggle background music">
+            <svg class="pm-eye-svg" viewBox="0 0 24 24" width="34" height="34" fill="none" aria-hidden="true">
+                <!-- Smoothly animated open eye -->
+                <g class="pm-eye-open">
+                    <rect class="pm-eye-sclera" x="4" y="6" width="16" height="12" fill="#FFFFFF" />
+                    <rect class="pm-eye-sclera" x="2" y="8" width="20" height="8" fill="#FFFFFF" />
+                    <rect class="pm-eye-outline" x="4" y="4" width="16" height="2" fill="#11131A" />
+                    <rect class="pm-eye-outline" x="2" y="6" width="2" height="2" fill="#11131A" />
+                    <rect class="pm-eye-outline" x="20" y="6" width="2" height="2" fill="#11131A" />
+                    <rect class="pm-eye-outline" x="0" y="8" width="2" height="8" fill="#11131A" />
+                    <rect class="pm-eye-outline" x="22" y="8" width="2" height="8" fill="#11131A" />
+                    <rect class="pm-eye-outline" x="2" y="16" width="2" height="2" fill="#11131A" />
+                    <rect class="pm-eye-outline" x="20" y="16" width="2" height="2" fill="#11131A" />
+                    <rect class="pm-eye-outline" x="4" y="18" width="16" height="2" fill="#11131A" />
+                    <!-- Larger tracking pupil group -->
+                    <g id="pm-eye-pupil">
+                        <rect class="pm-eye-iris" x="8" y="8" width="8" height="8" fill="#1A4BFF" />
+                        <rect x="9.5" y="9.5" width="5" height="5" fill="#11131A" />
+                        <rect class="pm-eye-glint" x="9.5" y="9.5" width="2" height="2" fill="#FFD600" />
+                    </g>
+                </g>
+                <!-- Closed eye lash line (fades in smoothly when muted/off) -->
+                <g class="pm-eye-closed">
+                    <rect class="pm-eye-outline" x="2" y="11" width="20" height="2.5" fill="#11131A" />
+                    <rect class="pm-eye-outline" x="4" y="13.5" width="2" height="3" fill="#11131A" />
+                    <rect class="pm-eye-outline" x="11" y="13.5" width="2" height="3" fill="#11131A" />
+                    <rect class="pm-eye-outline" x="18" y="13.5" width="2" height="3" fill="#11131A" />
+                </g>
+            </svg>
+        </button>
+        <div class="pm-eye-drawer">
+            <span class="pm-bgm-label">BGM: OFF</span>
+            <input type="range" id="pm-bgm-volume" class="pm-eye-volume" min="0" max="100" value="6" oninput="setBgmVolume(this.value)" aria-label="Music volume">
+        </div>
+    </div>
+
+    <!-- Hidden YouTube IFrame container for 8-bit BGM -->
+    <div id="pm-yt-bgm-host" class="pm-yt-hidden" aria-hidden="true"></div>
+
+</body>
+</html>

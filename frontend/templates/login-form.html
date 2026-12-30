@@ -1,0 +1,50 @@
+<div id="login-form" class="pm-modal-backdrop" onclick="if(event.target === this) hideModalForm()">
+    <div class="pm-modal-box" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+        <div class="pm-modal-header">
+            <h5 id="auth-modal-title">PLAYER ACCESS</h5>
+            <button type="button" class="pm-modal-close" onclick="hideModalForm()" aria-label="Close">×</button>
+        </div>
+
+        <div class="pm-modal-tabs">
+            <button type="button" id="tab-login" class="pm-modal-tab active" onclick="switchAuthTab('login')">LOGIN</button>
+            <button type="button" id="tab-register" class="pm-modal-tab" onclick="switchAuthTab('register')">CREATE ACCOUNT</button>
+        </div>
+
+        <form id="auth-login-pane" class="pm-modal-body" onsubmit="login(); return false;">
+            <div class="pm-field">
+                <label for="username">USERNAME</label>
+                <input type="text" class="pm-input" id="username" placeholder="e.g. george or user" required>
+            </div>
+            <div class="pm-field">
+                <label for="password">PASSWORD</label>
+                <input type="password" class="pm-input" id="password" placeholder="password" required>
+            </div>
+            <p style="margin:0; font-size:12px; color: var(--pm-muted);">
+                Demo accounts: <strong>george</strong>, <strong>user</strong>, or <strong>admin</strong> (password: <code>password</code>)
+            </p>
+            <div class="pm-modal-footer" style="margin: 8px -22px -22px -22px;">
+                <button type="button" class="pm-btn pm-btn-white pm-btn-sm" onclick="hideModalForm()">CANCEL</button>
+                <button type="submit" class="pm-btn pm-btn-yellow">PRESS START →</button>
+            </div>
+        </form>
+
+        <form id="auth-register-pane" class="pm-modal-body hidden" onsubmit="registerUser(); return false;">
+            <div class="pm-field">
+                <label for="reg-username">CHOOSE USERNAME</label>
+                <input type="text" class="pm-input" id="reg-username" placeholder="player1" required>
+            </div>
+            <div class="pm-field">
+                <label for="reg-password">PASSWORD</label>
+                <input type="password" class="pm-input" id="reg-password" placeholder="Create a password" required>
+            </div>
+            <div class="pm-field">
+                <label for="reg-confirm">CONFIRM PASSWORD</label>
+                <input type="password" class="pm-input" id="reg-confirm" placeholder="Repeat password" required>
+            </div>
+            <div class="pm-modal-footer" style="margin: 8px -22px -22px -22px;">
+                <button type="button" class="pm-btn pm-btn-white pm-btn-sm" onclick="hideModalForm()">CANCEL</button>
+                <button type="submit" class="pm-btn pm-btn-cobalt">CREATE PLAYER →</button>
+            </div>
+        </form>
+    </div>
+</div>

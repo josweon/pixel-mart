@@ -1,0 +1,28 @@
+{{#products}}
+<article class="pm-card" data-product-id="{{productId}}">
+    <div>
+        <div class="pm-card-media product-image" data-product-id="{{productId}}">
+            <img src="./images/products/{{imageUrl}}" alt="{{name}}" onerror="this.onerror=null; this.src='./images/products/no-image.svg'">
+            <span class="pm-card-featured-tag is-featured-{{featured}}">★ FEATURED</span>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
+            <div class="pm-card-meta">
+                <span class="pm-card-eyebrow">{{subCategory}}</span>
+                <span class="pm-card-stock">{{stock}} in stock</span>
+            </div>
+            <h4 class="pm-card-title product-title-trigger" data-product-id="{{productId}}">{{name}}</h4>
+            <p class="pm-card-desc">{{description}}</p>
+        </div>
+    </div>
+
+    <div class="pm-card-footer">
+        <span class="pm-price-sticker">{{displayPrice}}</span>
+        <div class="add-button">
+            <button type="button" class="pm-btn pm-btn-cobalt pm-btn-sm add-to-cart-button" data-product-id="{{productId}}">
+                + ADD
+            </button>
+        </div>
+    </div>
+</article>
+{{/products}}
